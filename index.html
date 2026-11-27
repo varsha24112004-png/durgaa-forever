@@ -1,0 +1,905 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Always Be With You 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #030814;
+    color: #eaf4ff;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #102c59, transparent 40%),
+    radial-gradient(circle at 80% 80%, #071b3b, transparent 45%);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 70% 20%, white, transparent),
+    radial-gradient(2px 2px at 80% 70%, #8fcaff, transparent),
+    radial-gradient(1px 1px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 40%, white, transparent);
+    background-size: 250px 250px;
+    animation: stars 15s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-250px); }
+}
+
+.butterfly {
+    position: fixed;
+    font-size: 20px;
+    opacity: .55;
+    pointer-events: none;
+    animation: fly 12s linear infinite;
+    z-index: 0;
+}
+
+.b1 { left: 8%; bottom: -40px; }
+.b2 { right: 12%; bottom: -40px; animation-delay: 5s; }
+.b3 { left: 65%; bottom: -40px; animation-delay: 8s; }
+
+@keyframes fly {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: .7; }
+    100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 1s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+    color: #91bfff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.script {
+    font-family: 'Dancing Script', cursive;
+    color: #8fcaff;
+    font-size: clamp(35px, 7vw, 65px);
+    margin: 15px 0;
+}
+
+.description {
+    max-width: 600px;
+    color: #b8cce5;
+    line-height: 2;
+    font-size: 14px;
+    margin: 15px auto;
+}
+
+button {
+    border: 1px solid #5daaff;
+    background: linear-gradient(135deg, #123c75, #071b3a);
+    color: white;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: .4s;
+    box-shadow: 0 0 20px #1c65a844;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #399cff88;
+}
+
+.envelope {
+    width: 190px;
+    height: 130px;
+    background: linear-gradient(145deg, #17477e, #071a36);
+    margin: 35px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 0 35px #398bff55;
+    transition: .5s;
+}
+
+.envelope:hover {
+    transform: scale(1.06);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #397ec2;
+    transform-origin: top;
+    transition: .7s;
+    z-index: 2;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "💙";
+    position: absolute;
+    top: 45px;
+    left: 80px;
+    font-size: 30px;
+    z-index: 3;
+}
+
+.letter {
+    max-width: 700px;
+    width: 100%;
+    padding: 35px 25px;
+    border: 1px solid #315987;
+    border-radius: 20px;
+    background: #08172cdd;
+    box-shadow: 0 0 35px #1b5da522;
+    line-height: 2.1;
+    color: #d5e8ff;
+    margin: 20px auto;
+}
+
+.letter p {
+    margin: 12px 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 850px;
+    width: 100%;
+    margin: 30px auto;
+}
+
+.message-card {
+    background: linear-gradient(145deg, #102849, #071426);
+    border: 1px solid #274c76;
+    border-radius: 18px;
+    padding: 25px 18px;
+    cursor: pointer;
+    transition: .4s;
+    min-height: 145px;
+}
+
+.message-card:hover {
+    transform: translateY(-7px);
+    border-color: #75baff;
+    box-shadow: 0 0 25px #2e8bff33;
+}
+
+.message-card h3 {
+    color: #9bcaff;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.message-card p {
+    font-size: 12px;
+    color: #a9bfd9;
+}
+
+#messageDisplay {
+    display: none;
+    max-width: 600px;
+    width: 100%;
+    background: #0b1d35;
+    border: 1px solid #4b86c0;
+    border-radius: 18px;
+    padding: 25px;
+    line-height: 2;
+    margin: 20px auto;
+    animation: fadeIn .5s ease;
+}
+
+.heart {
+    font-size: 35px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.footer {
+    color: #6e91b9;
+    font-size: 11px;
+    margin-top: 35px;
+    letter-spacing: 2px;
+}
+
+/* NEW HEALING SECTION */
+
+.healing-area {
+    max-width: 850px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+.healing-card {
+    background: linear-gradient(145deg, #102849, #071426);
+    border: 1px solid #315b86;
+    border-radius: 18px;
+    padding: 22px 15px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.healing-card:hover {
+    transform: translateY(-5px);
+    border-color: #8ac7ff;
+    box-shadow: 0 0 22px #3d9cff44;
+}
+
+.healing-card span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.healing-card h3 {
+    color: #a6d2ff;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.healing-card p {
+    color: #91abc9;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+#healingMessage {
+    display: none;
+    background: #061a33;
+    border: 1px solid #4b88c4;
+    border-radius: 18px;
+    padding: 25px 18px;
+    margin: 20px auto;
+    line-height: 2.1;
+    max-width: 600px;
+    width: 100%;
+    color: #e0edff;
+    animation: fadeIn .6s ease;
+}
+
+.promise {
+    border-left: 2px solid #65aaff;
+    padding: 12px 15px;
+    margin: 15px 0;
+    text-align: left;
+    background: #10274488;
+    border-radius: 0 12px 12px 0;
+}
+
+#randomWish {
+    max-width: 600px;
+    padding: 25px;
+    margin: 20px auto;
+    background: #0b1d35;
+    border: 1px solid #4b86c0;
+    border-radius: 18px;
+    line-height: 2;
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .letter {
+        padding: 25px 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+
+
+<!-- PAGE 1 : SECRET ENTRY -->
+
+<section class="page active" id="page1">
+
+    <div class="small">A little secret for you</div>
+
+    <div class="script">Hey, precious soul...</div>
+
+    <h1>Some hearts deserve<br>extra love. 💙</h1>
+
+    <p class="description">
+        This little corner of the universe is made just for you.
+        No expectations, no questions...
+        Just a little reminder that you matter.
+    </p>
+
+    <p style="color:#83baff;font-size:13px;">
+        There's a tiny letter waiting for you...
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()"></div>
+
+    <p style="font-size:11px;color:#7899bd;">
+        Tap the little envelope ✨
+    </p>
+
+    <div class="footer">MADE WITH A LITTLE EXTRA LOVE 💙</div>
+
+</section>
+
+
+<!-- PAGE 2 : HEART LETTER -->
+
+<section class="page" id="page2">
+
+    <div class="small">A letter from my heart</div>
+
+    <div class="script">Dear precious soul,</div>
+
+    <div class="letter">
+
+        <p>
+            I don't know every little thing your heart has been through...
+            but I hope you know that you don't have to pretend to be okay
+            all the time.
+        </p>
+
+        <p>
+            Sometimes life gets heavy, thoughts become louder,
+            and even a smile can take so much effort.
+        </p>
+
+        <p>
+            Aana please, un feelings ah hide pannitu
+            ellame thaniya handle pannanum nu nenachikadha.
+        </p>
+
+        <p>
+            You deserve kindness on your difficult days too.
+            You deserve someone who listens without judging,
+            understands without asking too many questions,
+            and stays without making you feel like a burden.
+        </p>
+
+        <p>
+            If today feels difficult, take it slowly.
+            One breath, one little step, one day at a time.
+        </p>
+
+        <p>
+            And whenever you forget your worth,
+            come back here and read this again...
+        </p>
+
+        <div class="script">You are precious. Always. 💙</div>
+
+    </div>
+
+    <button onclick="showPage('page3')">
+        Continue this little journey →
+    </button>
+
+</section>
+
+
+<!-- PAGE 3 : REMINDERS -->
+
+<section class="page" id="page3">
+
+    <div class="small">Just a few reminders</div>
+
+    <div class="script">Please remember...</div>
+
+    <div class="letter">
+
+        <p>🌙 You don't have to be strong every single day.</p>
+
+        <p>💙 Your feelings are valid. Don't underestimate them.</p>
+
+        <p>🦋 You are allowed to rest without feeling guilty.</p>
+
+        <p>✨ You deserve peaceful mornings and beautiful nights.</p>
+
+        <p>🌷 Don't forget to take care of yourself too.</p>
+
+        <p>🤍 Even on days when you feel alone, you are worthy of love.</p>
+
+        <p>
+            Konjam smile pannunga...
+            un happiness romba important.
+        </p>
+
+    </div>
+
+    <button onclick="showPage('page4')">
+        One more thing for you 💙
+    </button>
+
+</section>
+
+
+<!-- PAGE 4 : CLICKABLE MESSAGES -->
+
+<section class="page" id="page4">
+
+    <div class="small">Open whenever you need</div>
+
+    <div class="script">Little messages for you</div>
+
+    <p class="description">
+        Every little card has a message.
+        Open one whenever your heart needs a little comfort.
+    </p>
+
+    <div class="cards">
+
+        <div class="message-card" onclick="showMessage(0)">
+            <h3>🌧️ Heavy Heart</h3>
+            <p>For the days that feel difficult...</p>
+        </div>
+
+        <div class="message-card" onclick="showMessage(1)">
+            <h3>🌙 Midnight Thoughts</h3>
+            <p>For those silent nights...</p>
+        </div>
+
+        <div class="message-card" onclick="showMessage(2)">
+            <h3>🦋 Overthinking</h3>
+            <p>When your mind won't rest...</p>
+        </div>
+
+        <div class="message-card" onclick="showMessage(3)">
+            <h3>🤍 Feeling Alone</h3>
+            <p>A little reminder for you...</p>
+        </div>
+
+        <div class="message-card" onclick="showMessage(4)">
+            <h3>🫂 Virtual Hug</h3>
+            <p>When you need a warm hug...</p>
+        </div>
+
+        <div class="message-card" onclick="showMessage(5)">
+            <h3>☀️ Smile Please</h3>
+            <p>A little sunshine for your day...</p>
+        </div>
+
+    </div>
+
+    <div id="messageDisplay"></div>
+
+    <button onclick="showPage('page5')">
+        Discover your little safe place →
+    </button>
+
+</section>
+
+
+<!-- PAGE 5 : ALWAYS BE WITH YOU -->
+
+<section class="page" id="page5">
+
+    <div class="small">A little place for your heart</div>
+
+    <div class="script">Always Be With You 🦋</div>
+
+    <p class="description">
+        Whenever life feels a little too much,
+        choose what your heart needs today.
+    </p>
+
+    <div class="healing-area">
+
+        <div class="healing-card" onclick="healingMessage(0)">
+            <span>🌧️</span>
+            <h3>When You Feel Sad</h3>
+            <p>A little comfort for your heart</p>
+        </div>
+
+        <div class="healing-card" onclick="healingMessage(1)">
+            <span>🌙</span>
+            <h3>Midnight Thoughts</h3>
+            <p>Peace for your mind</p>
+        </div>
+
+        <div class="healing-card" onclick="healingMessage(2)">
+            <span>🫂</span>
+            <h3>A Hug From Me to You</h3>
+            <p>A warm virtual hug</p>
+        </div>
+
+        <div class="healing-card" onclick="healingMessage(3)">
+            <span>🦋</span>
+            <h3>When You Overthink</h3>
+            <p>Take a little breath</p>
+        </div>
+
+        <div class="healing-card" onclick="healingMessage(4)">
+            <span>✨</span>
+            <h3>Little Promises</h3>
+            <p>Things I hope you remember</p>
+        </div>
+
+        <div class="healing-card" onclick="healingMessage(5)">
+            <span>💌</span>
+            <h3>A Secret For You</h3>
+            <p>Something from my heart</p>
+        </div>
+
+    </div>
+
+    <div id="healingMessage"></div>
+
+    <button onclick="showPage('page6')">
+        One beautiful surprise → 
+    </button>
+
+</section>
+
+
+<!-- PAGE 6 : RANDOM WISH -->
+
+<section class="page" id="page6">
+
+    <div class="small">A tiny surprise</div>
+
+    <div class="script">A wish just for you...</div>
+
+    <div class="heart">💙</div>
+
+    <p class="description">
+        Close your eyes for a moment.
+        Make a little wish for yourself.
+        Then open your surprise.
+    </p>
+
+    <button onclick="randomWish()">
+        Open my little wish ✨
+    </button>
+
+    <div id="randomWish"></div>
+
+    <button onclick="showPage('page7')">
+        One last letter 💌
+    </button>
+
+</section>
+
+
+<!-- PAGE 7 : FINAL MESSAGE -->
+
+<section class="page" id="page7">
+
+    <div class="small">One last thing...</div>
+
+    <div class="heart">💙</div>
+
+    <div class="script">Always Be With You</div>
+
+    <div class="letter">
+
+        <p>
+            I can't rewrite the chapters that hurt you,
+            but I hope the chapters ahead give you a thousand
+            reasons to smile again.
+        </p>
+
+        <p>
+            You deserve that happiness, my precious soul. 💙
+        </p>
+
+        <p>
+            Life la enna nadandhalum,
+            un happiness ah mattum marandhudathinga.
+        </p>
+
+        <p>
+            Take care of your heart.
+            Take care of your health.
+            And please, never stop believing that beautiful days
+            are still waiting for you.
+        </p>
+
+        <div class="script">You matter. More than you know. 💙</div>
+
+    </div>
+
+    <p class="description">
+        I may not be beside you every moment,
+        but my care will always find its way to you.
+        <br>
+        Always be with you. 💙
+    </p>
+
+    <div class="footer">WITH LOVE, ALWAYS ♡</div>
+
+    <button onclick="showPage('page1')">
+        Read it again ↻
+    </button>
+
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// OPEN SECRET LETTER
+
+function openEnvelope() {
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        showPage("page2");
+    }, 850);
+
+}
+
+
+// ORIGINAL MESSAGE CARDS
+
+const messages = [
+
+    `It's okay if today wasn't your day.
+    You don't have to fix everything right now.
+    Konjam rest edunga.
+    Tomorrow is another chance.
+    Please be gentle with yourself. 💙`,
+
+    `I hope your midnight thoughts become peaceful.
+    I hope you sleep without carrying the weight
+    of everything that happened today.
+    You deserve a peaceful night. 🌙`,
+
+    `Not every thought needs an answer.
+    Not every situation needs to be solved tonight.
+    Take a deep breath.
+    Un mind ku konjam rest kudunga. 🦋`,
+
+    `Even when you feel like nobody understands,
+    please don't think your presence doesn't matter.
+    You are important.
+    You deserve to be loved and understood. 🤍`,
+
+    `Sending you the warmest virtual hug.
+    No words, no questions...
+    Just a reminder that you deserve comfort too.
+    Everything doesn't have to be okay right now. 🫂`,
+
+    `Smile please...
+    Not because you have to hide your pain,
+    but because you deserve little moments of happiness.
+    Un smile ah pathukonga. ☀️`
+
+];
+
+
+function showMessage(index) {
+
+    const display = document.getElementById("messageDisplay");
+
+    display.style.display = "block";
+
+    display.innerHTML = `
+        <div class="heart">💙</div>
+        <p>${messages[index].replace(/\n/g, "<br>")}</p>
+    `;
+
+    display.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+// NEW HEALING MESSAGES
+
+const healingMessages = [
+
+    `Hey precious soul... 💙
+
+    It's okay to have difficult days.
+    You don't have to smile when your heart feels heavy.
+
+    Konjam rest edunga.
+    Everything doesn't need to be fixed today.
+
+    You deserve gentleness too. 🦋`,
+
+    `It's midnight...
+
+    Please don't let yesterday's pain steal
+    the peace of your night.
+
+    Put your thoughts down for a while.
+    Close your eyes and breathe.
+
+    Tomorrow deserves a fresh beginning. 🌙`,
+
+    `Come here... a big virtual hug for you! 🫂
+
+    No explanations needed.
+    No need to pretend.
+
+    Just a warm hug from someone who wishes
+    beautiful things for your heart.
+
+    You deserve to feel safe. 💙`,
+
+    `Not every thought is a fact.
+    Not every silence means something bad.
+
+    Please don't hurt yourself with
+    endless questions.
+
+    Take one deep breath.
+    Un mind-ku konjam rest kudunga. 🦋`,
+
+    `A little promise for you... ✨
+
+    Always be kind to yourself.
+    Never feel guilty for resting.
+    Never forget your worth.
+    Keep choosing your happiness.
+
+    You deserve peaceful days. 💙`,
+
+    `I may not be beside you every moment,
+    but my care will always find its way to you.
+
+    Unakku kashtama irukkura naal-la kooda,
+    un smile thirumba varanum nu naan wish pannuren.
+
+    You are precious.
+    Always remember that.
+
+    ALWAYS BE WITH YOU. 💙`
+
+];
+
+
+function healingMessage(index) {
+
+    const display = document.getElementById("healingMessage");
+
+    display.style.display = "block";
+
+    display.innerHTML = `
+        <div class="heart">💙</div>
+        <p>${healingMessages[index].replace(/\n/g, "<br>")}</p>
+    `;
+
+    display.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+// RANDOM WISH SURPRISE
+
+const wishes = [
+
+    "May your heart find the peace it has been searching for. 💙",
+
+    "I hope tomorrow brings you a reason to smile. 🌷",
+
+    "May you always find strength on your difficult days. 🦋",
+
+    "You deserve happiness that feels safe and genuine. ✨",
+
+    "I hope life becomes softer and kinder to you. 🤍",
+
+    "Never forget that your happiness matters too. 🌙"
+
+];
+
+
+function randomWish() {
+
+    const wishBox = document.getElementById("randomWish");
+
+    const randomIndex = Math.floor(Math.random() * wishes.length);
+
+    wishBox.style.display = "block";
+
+    wishBox.innerHTML = `
+        <div class="heart">💙</div>
+        <p>${wishes[randomIndex]}</p>
+    `;
+
+    wishBox.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
